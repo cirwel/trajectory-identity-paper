@@ -19,17 +19,30 @@ class PostmortemReproTests(unittest.TestCase):
         summary = POSTMORTEM.run_all_checks(verbose=False)
         self.assertEqual(summary["discrepancies"], 0, summary["discrepancy_messages"])
         self.assertEqual(
-            summary["pilot_deconfounding"]["full_published_global_scaler"]["acc_4way"],
-            "59/83 (71.1%)",
+            summary["unitares_postmortem"]["theoretical_alpha_saturated_ceiling"],
+            0.635294,
         )
+        self.assertAlmostEqual(summary["anima_postmortem"]["nov_2026_similarity"], 0.655303, places=5)
+        self.assertAlmostEqual(summary["anima_postmortem"]["jul_2026_similarity"], 0.615214, places=5)
+
+        pilot = summary["pilot_deconfounding"]
+        self.assertEqual(pilot["full_published_global_scaler"]["acc_4way"], "59/83 (71.1%)")
+        self.assertEqual(pilot["full_published_global_scaler"]["acc_sw_in_4way"], "24/40 (60.0%)")
         self.assertEqual(
-            summary["pilot_deconfounding"]["full_strict_train_scaler"]["cadence4_4way"],
-            "82/83 (98.8%)",
+            pilot["full_published_global_scaler"]["weighting_sw_hits_of_40"],
+            {"equal": 24, "inv_within_var": 23, "sqrt_F": 15, "linear_F": 13},
         )
-        self.assertEqual(
-            summary["pilot_deconfounding"]["single_era_E3_strict"]["cadence4_4way"],
-            "50/50 (100.0%)",
-        )
+        self.assertEqual(pilot["full_strict_train_scaler"]["state25_4way"], "61/83 (73.5%)")
+        self.assertEqual(pilot["full_strict_train_scaler"]["state25_sw_in_4way"], "23/40 (57.5%)")
+        self.assertEqual(pilot["full_strict_train_scaler"]["cadence4_4way"], "82/83 (98.8%)")
+        self.assertEqual(pilot["full_strict_train_scaler"]["behavioral_3way_state25"], "27/40 (67.5%)")
+        self.assertEqual(pilot["full_strict_train_scaler"]["behavioral_3way_cadence4"], "39/40 (97.5%)")
+        self.assertEqual(pilot["single_era_E3_strict"]["state25_4way"], "36/50 (72.0%)")
+        self.assertEqual(pilot["single_era_E3_strict"]["state25_sw_in_4way"], "12/26 (46.2%)")
+        self.assertEqual(pilot["single_era_E3_strict"]["cadence4_4way"], "50/50 (100.0%)")
+        self.assertEqual(pilot["cross_era_B1_to_E3_transfer"]["state25_4way"], "92/160 (57.5%)")
+        self.assertEqual(pilot["cross_era_B1_to_E3_transfer"]["state25_sw_in_4way"], "30/81 (37.0%)")
+        self.assertEqual(pilot["cross_era_B1_to_E3_transfer"]["cadence4_4way"], "146/160 (91.2%)")
 
 
 if __name__ == "__main__":

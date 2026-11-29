@@ -13,7 +13,8 @@ only (no numpy, scipy, pandas, sklearn, database, or network access):
      component aliasing (6 nominal terms over 2 distinct quantities),
      double-epsilon Bhattacharyya saturation on 20-step ODE histories, and the
      54/85 = 0.635294 theoretical asymptote (~0.633 age attractor) sitting
-     above the 0.60 anomaly threshold.
+     above the 0.60 lineage threshold across the interior resident regime
+     (plus the 0.577286 corner-to-corner V_env counterfactual).
   3. Embodied-side instrument postmortem (Anima/Lumen): 4-of-5 component drop
      against the 2026-02-22 genesis (including belief-vector length mismatch
      11 vs 13 under schema growth and missing numpy covariance), 12-decimal
@@ -46,6 +47,9 @@ ROOT = HERE.parent.parent
 EXPECTED_SHA256 = {
     "resident_windows_deidentified.csv": "bd7aa9b47535ce8cf370b72e5e16808b48fb104efeb21e73f00a703d54da9d1a",
     "frozen_artifacts.json": "ba4a5ef445c3d809c356efb084d588bfe9f249f9372baa0ea7f3b7853884d8b1",
+}
+EXPECTED_ROOT_SHA256 = {
+    "scripts/analysis_v0.11.1_results.json": "77eee913839e001a7beedaa60aab63587016f1824a194aeb689aa9e9a0125e43",
 }
 
 ORDER = ("Lumen", "Sentinel", "Watcher", "Vigil")
@@ -361,6 +365,9 @@ def run_all_checks(verbose: bool = True) -> dict:
     for fname, expected in EXPECTED_SHA256.items():
         actual = hashlib.sha256((HERE / fname).read_bytes()).hexdigest()
         check(actual == expected, f"SHA-256 mismatch on {fname}: {actual} != {expected}")
+    for relpath, expected in EXPECTED_ROOT_SHA256.items():
+        actual = hashlib.sha256((ROOT / relpath).read_bytes()).hexdigest()
+        check(actual == expected, f"SHA-256 mismatch on {relpath}: {actual} != {expected}")
 
     frozen = json.loads((HERE / "frozen_artifacts.json").read_text())
     single_agent_all = json.loads((ROOT / "scripts/analysis_v0.11.1_results.json").read_text())
@@ -369,12 +376,34 @@ def run_all_checks(verbose: bool = True) -> dict:
     check(single_agent["variance"]["n_observations"] == 226305, "Lumen 65d observation count != 226305")
     check(single_agent["variance"]["n_windows"] == 452, "Lumen 65d window count != 452")
     check(single_agent_ext["variance"]["n_observations"] == 238643, "Lumen 120d observation count != 238643")
+    check(single_agent_ext["variance"]["n_windows"] == 477, "Lumen 120d window count != 477")
     for dim, v in single_agent["variance"]["var_of_mu"].items():
-        check(v < 0.015, f"Lumen {dim} var_of_mu >= 0.015: {v}")
+        check(v < 0.015, f"Lumen {dim} 65d var_of_mu >= 0.015: {v}")
+    for dim, v in single_agent_ext["variance"]["var_of_mu"].items():
+        check(v < 0.015, f"Lumen {dim} 120d var_of_mu >= 0.015: {v}")
     check(0.60 < single_agent["ar1"]["clarity"] < 0.65, f"Lumen clarity AR(1) unexpected: {single_agent['ar1']['clarity']}")
     for dim in ("warmth", "stability", "presence"):
         phi_ar1 = single_agent["ar1"][dim]
         check(0.93 < phi_ar1 < 0.99, f"Lumen {dim} AR(1) unexpected: {phi_ar1}")
+
+    lumen_q = frozen["lumen_65d_anima_quantiles"]
+    check(lumen_q["n_observations"] == 226305 and lumen_q["n_windows_500"] == 452, "Lumen quantile bundle counts mismatch")
+    expected_q = {
+        "warmth": (0.4129, 0.4200, 0.2670, 0.5340, 0.4184),
+        "clarity": (0.8174, 0.8530, 0.7000, 0.9100, 0.8388),
+        "stability": (0.8907, 0.9120, 0.7773, 1.0000, 0.9147),
+        "presence": (0.8326, 0.8990, 0.6630, 0.9410, 0.9009),
+    }
+    for dim, (exp_m, exp_p50, exp_p10, exp_p90, exp_wp50) in expected_q.items():
+        dq = lumen_q["dimensions"][dim]
+        check(
+            abs(dq["mean"] - exp_m) < 1e-4
+            and abs(dq["p50"] - exp_p50) < 1e-4
+            and abs(dq["p10"] - exp_p10) < 1e-4
+            and abs(dq["p90"] - exp_p90) < 1e-4
+            and abs(dq["window_mean_p50"] - exp_wp50) < 1e-4,
+            f"Lumen 65d quantiles mismatch on {dim}: {dq}",
+        )
 
     # ------------------------------------------------------------------
     # 2. UNITARES Governance Instrument Postmortem
@@ -397,7 +426,16 @@ def run_all_checks(verbose: bool = True) -> dict:
     check(sweep[0.020]["alpha"] < 1e-10, f"Alpha at d=2e-2 not saturated: {sweep[0.020]['alpha']}")
     check(sweep[0.100]["alpha"] < 1e-250, f"Alpha at d=0.10 not saturated: {sweep[0.100]['alpha']}")
     check(0.630 < sweep[0.020]["composite"] < 0.6353, f"Composite at d=2e-2 outside ~0.633 band: {sweep[0.020]['composite']}")
-    check(sweep[0.020]["composite"] > 0.60, "Saturated composite did not stay above 0.60 threshold")
+    check(sweep[0.020]["composite"] > 0.60, "Interior saturated composite did not stay above 0.60 lineage threshold")
+
+    # Extreme corner-to-corner V_env counterfactual: beta and viability-margin shifts can dip below 0.60
+    corner_sim = unitares_similarity(
+        [0.89, 0.31, 0.01, -0.19],
+        cov_ode,
+        [0.11, 0.99, 0.59, 0.14],
+        cov_ode,
+    )["composite"]
+    check(abs(corner_sim - 0.577286) < 1e-5, f"Corner-to-corner V_env composite mismatch: {corner_sim}")
 
     res_scores = [r["similarity"] for r in frozen["governance_side_census_2026_07_30"]["resident_mature_scores"]]
     spread = max(res_scores) - min(res_scores)
@@ -415,6 +453,7 @@ def run_all_checks(verbose: bool = True) -> dict:
     sim_post, active_post = anima_similarity(pi_gen, pi_cur, include_eta_six_weight=False)
     check(active_pre == ["Alpha"] and active_post == ["Alpha"], f"Expected only Alpha active, got {active_post}")
     check(abs(sim_pre - sim_post) < 1e-12, f"Pre/post 3ac59e6 differed: {sim_pre} vs {sim_post}")
+    check(abs(sim_post - 0.655303) < 1e-6, f"Nov 2026 Lumen similarity mismatch: {sim_post}")
     check(len(pi_gen["beliefs_values"]) == 11 and len(pi_cur["beliefs_values"]) == 13, "Belief schema mismatch 11 vs 13 not present")
 
     jul_recomputed = math.exp(-2.0 * pi_jul["euclid_center_drift"])
@@ -536,9 +575,10 @@ def run_all_checks(verbose: bool = True) -> dict:
     te_in_e3 = sum(1 for i in te_idx if records[i]["era_regime"] == "E3")
     check(tr_pre_e3 == 111 and te_in_e3 == 83, f"Train pre-E3={tr_pre_e3}/188, Test E3={te_in_e3}/83")
 
-    # Single-era E3-only evaluation (160 windows: 111 train / 49 test or per-class int(n*0.7))
+    # Single-era E3-only evaluation (160 windows: per-class int(n*0.7) -> 110 train / 50 test)
     e3_records = [r for r in records if r["era_regime"] == "E3"]
     e3_tr_i, e3_te_i = temporal_split_indices(e3_records, ORDER, 0.70)
+    check(len(e3_tr_i) == 110 and len(e3_te_i) == 50, f"E3 split counts {len(e3_tr_i)}/{len(e3_te_i)} != 110/50")
     e3_y_tr = [e3_records[i]["agent_class"] for i in e3_tr_i]
     e3_y_te = [e3_records[i]["agent_class"] for i in e3_te_i]
     e3_s_m, e3_s_sd = fit_scaler([e3_records[i]["state25"] for i in e3_tr_i])
@@ -551,6 +591,10 @@ def run_all_checks(verbose: bool = True) -> dict:
     e3_hits_4way = sum(1 for y, p in zip(e3_y_te, e3_pred_s) if y == p)
     e3_sw_total = sum(1 for y in e3_y_te if y in SOFTWARE)
     e3_hits_sw_in_4way = sum(1 for y, p in zip(e3_y_te, e3_pred_s) if y in SOFTWARE and y == p)
+    check(
+        e3_hits_4way == 36 and e3_sw_total == 26 and e3_hits_sw_in_4way == 12,
+        f"E3 state25 hits 4way={e3_hits_4way}/50, sw={e3_hits_sw_in_4way}/{e3_sw_total}",
+    )
 
     e3_c_m, e3_c_sd = fit_scaler([e3_records[i]["cadence4"] for i in e3_tr_i])
     e3_pred_c = nearest_centroid_predict(
@@ -560,10 +604,11 @@ def run_all_checks(verbose: bool = True) -> dict:
         ORDER,
     )
     e3_hits_cad = sum(1 for y, p in zip(e3_y_te, e3_pred_c) if y == p)
-    check(e3_hits_cad == len(e3_y_te), f"E3 cadence hits {e3_hits_cad}/{len(e3_y_te)} != 100%")
+    check(e3_hits_cad == 50, f"E3 cadence hits {e3_hits_cad}/50 != 50/50")
 
     # Cross-era transfer: train strictly on B1_to_E3 (106 windows), test strictly on E3 (160 windows)
     b1_records = [r for r in records if r["era_regime"] == "B1_to_E3"]
+    check(len(b1_records) == 106 and len(e3_records) == 160, f"Cross-era counts {len(b1_records)}/{len(e3_records)} != 106/160")
     b1_s_m, b1_s_sd = fit_scaler([r["state25"] for r in b1_records])
     xfer_pred_s = nearest_centroid_predict(
         apply_scaler([r["state25"] for r in b1_records], b1_s_m, b1_s_sd),
@@ -575,6 +620,10 @@ def run_all_checks(verbose: bool = True) -> dict:
     xfer_hits_4way = sum(1 for y, p in zip(xfer_y_te, xfer_pred_s) if y == p)
     xfer_sw_total = sum(1 for y in xfer_y_te if y in SOFTWARE)
     xfer_hits_sw = sum(1 for y, p in zip(xfer_y_te, xfer_pred_s) if y in SOFTWARE and y == p)
+    check(
+        xfer_hits_4way == 92 and xfer_sw_total == 81 and xfer_hits_sw == 30,
+        f"Cross-era state25 hits 4way={xfer_hits_4way}/160, sw={xfer_hits_sw}/{xfer_sw_total}",
+    )
 
     b1_c_m, b1_c_sd = fit_scaler([r["cadence4"] for r in b1_records])
     xfer_pred_c = nearest_centroid_predict(
@@ -584,6 +633,7 @@ def run_all_checks(verbose: bool = True) -> dict:
         ORDER,
     )
     xfer_hits_cad = sum(1 for y, p in zip(xfer_y_te, xfer_pred_c) if y == p)
+    check(xfer_hits_cad == 146, f"Cross-era cadence hits {xfer_hits_cad}/160 != 146/160")
 
     summary = {
         "discrepancies": len(discrepancies),

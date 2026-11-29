@@ -48,12 +48,12 @@ abstract: >
   into an alpha-saturated age attractor bounded by 54/85 = 0.6353 (n = 253
   scorable identities, median p50 = 0.9803 overall, p50 = 0.9957 below 20
   observations, p50 = 0.6311 at 1,000 or more observations), sitting above its
-  own 0.60 anomaly cut while dropping to 0.123 within one agent across a
-  Python-to-Elixir client migration. On the embodied path, a genesis snapshot
-  frozen without covariance or populated side channels, compounded by
-  belief-vector schema growth from 11 to 13 dimensions, dropped four of five
-  scored terms and reduced continuity to a center-distance exponential that
-  still scored 0.615 at 9.26 standard deviations of drift.
+  0.60 lineage threshold across the observed resident regime while dropping to
+  0.123 within one agent across a Python-to-Elixir client migration. On the
+  embodied path, a genesis snapshot frozen without covariance or populated side
+  channels, compounded by belief-vector schema growth from 11 to 13 dimensions,
+  dropped four of five scored terms and reduced continuity to a center-distance
+  exponential that still scored 0.615 at 9.26 standard deviations of drift.
 
   Empirical evidence matches these boundaries. On 65 calendar days of
   single-agent embodied operation (n = 226,305 observations across 452
@@ -61,8 +61,9 @@ abstract: >
   a narrow band (between-window variance below 0.015), consistent with
   within-era stability of an agent-environment coupling. Conversely, a
   re-audit of a 271-window, four-agent fleet pilot (40,929 check-ins) shows
-  that 59.0% of its training windows preceded an instrument-era change while
-  all 83 test windows followed it; cross-era software-agent recall falls from
+  that 59.0% of its training windows preceded or straddled an instrument-era
+  change while all 83 test windows followed it; cross-era software-agent recall
+  falls from
   60.0% (24/40) to 37.0% (30/81), whereas a four-feature wall-clock cadence
   baseline that reads zero state coordinates reaches 98.8% (82/83) overall and
   100.0% (50/50) within a single era. Individual trajectory discrimination

@@ -6,7 +6,7 @@ Everything in `analysis/v2_postmortem/` runs offline with the Python 3 standard 
 python3 analysis/v2_postmortem/reproduce_postmortem.py
 ```
 
-The script verifies the SHA-256 digests of both bundled artifacts, recomputes every algebraic and window-level result reported in the v2.0 manuscript, prints a JSON summary, and exits `0` only when `DISCREPANCIES: 0`. The same checks run automatically inside the repository test suite (`python3 -m unittest discover -s scripts/tests -v`).
+The script verifies the SHA-256 digests of `resident_windows_deidentified.csv`, `frozen_artifacts.json`, and `scripts/analysis_v0.11.1_results.json`, recomputes every algebraic and window-level result reported in the v2.0 manuscript, prints a JSON summary, and exits `0` only when `DISCREPANCIES: 0`. The same checks run automatically inside the repository test suite (`python3 -m unittest discover -s scripts/tests -v`).
 
 ## Bundled Artifacts
 
