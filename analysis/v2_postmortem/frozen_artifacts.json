@@ -1,0 +1,305 @@
+{
+  "schema": "trajectory_identity.v2_postmortem_artifacts.v1",
+  "description": "De-identified numeric parameters and provenance-backed census summaries for offline reproduction of the v2.0 trajectory-identity postmortem.",
+  "pi_side_lumen_snapshots": {
+    "genesis_2026_02_22": {
+      "frozen_date": "2026-02-22",
+      "observation_count": 100,
+      "has_preferences_vector": false,
+      "beliefs_values": [
+        0.975,
+        0.2621,
+        0.5438,
+        0.5,
+        0.2514,
+        0.6613,
+        0.6988,
+        0.7019,
+        0.85,
+        0.7,
+        0.4028
+      ],
+      "attractor_center": [
+        0.31496,
+        0.708438,
+        0.697334,
+        0.686723
+      ],
+      "attractor_variance_diagonal_only": [
+        0.001475,
+        0.000485,
+        0.000713,
+        0.001122
+      ],
+      "has_attractor_covariance_matrix": false,
+      "recovery_tau_estimate": null,
+      "has_relational_valence": false,
+      "homeostatic": null
+    },
+    "current_2026_11_27": {
+      "snapshot_date": "2026-11-27",
+      "observation_count": 100,
+      "preferences_vector": [
+        0.0,
+        0.513217,
+        0.0,
+        0.501146,
+        0.456394,
+        0.462566,
+        0.0,
+        0.0,
+        0.0,
+        0.95,
+        0.0,
+        0.95,
+        0.95
+      ],
+      "beliefs_values": [
+        0.6861,
+        0.5293,
+        0.5043,
+        0.5016,
+        0.3993,
+        0.4928,
+        0.7,
+        0.6386,
+        0.6626,
+        0.6671,
+        0.9262,
+        0.841,
+        0.5
+      ],
+      "attractor_center": [
+        0.47075,
+        0.64562,
+        0.82483,
+        0.70043
+      ],
+      "attractor_covariance": [
+        [
+          5.8e-05,
+          1e-06,
+          -5e-06,
+          -0.000114
+        ],
+        [
+          1e-06,
+          2e-06,
+          1e-06,
+          1.4e-05
+        ],
+        [
+          -5e-06,
+          1e-06,
+          6e-06,
+          3.6e-05
+        ],
+        [
+          -0.000114,
+          1.4e-05,
+          3.6e-05,
+          0.000494
+        ]
+      ],
+      "recovery_tau_estimate": null,
+      "relational_valence_tendency": 0.14,
+      "homeostatic": {
+        "set_point": [
+          0.47075,
+          0.64562,
+          0.82483,
+          0.70043
+        ],
+        "basin_shape": [
+          [
+            5.8e-05,
+            1e-06,
+            -5e-06,
+            -0.000114
+          ],
+          [
+            1e-06,
+            2e-06,
+            1e-06,
+            1.4e-05
+          ],
+          [
+            -5e-06,
+            1e-06,
+            6e-06,
+            3.6e-05
+          ],
+          [
+            -0.000114,
+            1.4e-05,
+            3.6e-05,
+            0.000494
+          ]
+        ],
+        "recovery_tau": null
+      }
+    },
+    "ledger_row12_2026_07_30": {
+      "snapshot_date": "2026-07-30",
+      "euclid_center_drift": 0.242892,
+      "reported_lineage_similarity": 0.615214,
+      "per_dim_sigma": 0.0262,
+      "drift_in_sigma": 9.26,
+      "provenance": "unitares docs/ontology/eisv-tested-claims-ledger.md row 12"
+    }
+  },
+  "governance_side_census_2026_07_30": {
+    "provenance": "unitares docs/ontology/eisv-tested-claims-ledger.md rows 6-11 and digital-proprioception-paper v2.0.1 \u00a76",
+    "identities_with_genesis": 427,
+    "identities_with_genesis_and_current": 364,
+    "identities_with_both_covariances": 275,
+    "identities_scorable_nonnull_tier_lineage": 253,
+    "aliasing_rates": {
+      "attractor_center_eq_homeostatic_set_point": [
+        338,
+        427
+      ],
+      "attractor_cov_eq_homeostatic_basin_shape": [
+        338,
+        427
+      ],
+      "beliefs_values_eq_attractor_center": [
+        421,
+        427
+      ],
+      "preferences_vector_present_genesis": [
+        0,
+        427
+      ],
+      "preferences_vector_present_current": [
+        0,
+        364
+      ],
+      "recovery_tau_eq_3_0_genesis": [
+        421,
+        427
+      ],
+      "recovery_tau_identical_genesis_current": [
+        359,
+        364
+      ],
+      "relational_identical_genesis_current": [
+        237,
+        364
+      ]
+    },
+    "age_attractor_distribution": {
+      "n_scorable": 253,
+      "min": 0.2734,
+      "p50": 0.9803,
+      "max": 1.0,
+      "lt_20_obs_p50": 0.9957,
+      "ge_1000_obs_p50": 0.6311,
+      "spearman_lineage_vs_center_drift": -0.856
+    },
+    "resident_mature_scores": [
+      {
+        "agent_class": "Lumen",
+        "observations": 135416,
+        "similarity": 0.632819
+      },
+      {
+        "agent_class": "Sentinel",
+        "observations": 24297,
+        "similarity": 0.633565
+      },
+      {
+        "agent_class": "Watcher",
+        "observations": 7411,
+        "similarity": 0.634505
+      },
+      {
+        "agent_class": "Vigil",
+        "observations": 4538,
+        "similarity": 0.635
+      },
+      {
+        "agent_class": "Chronicler",
+        "observations": 89,
+        "similarity": 0.642313
+      }
+    ],
+    "client_cutover_incident_2026_07_09": {
+      "within_agent_across_cutover_similarity": 0.123,
+      "between_stranger_similarity_mean": 0.63,
+      "stranger_pairs_clearing_0_60_share": 0.9,
+      "total_drift_events_logged": 1891,
+      "lumen_drift_events": 1746,
+      "distinct_agents_ever_firing_drift": 4
+    }
+  },
+  "resident_pilot_cadence_summary": {
+    "Lumen": {
+      "n_observations": 21306,
+      "n_intervals": 21305,
+      "dt_p10_seconds": 180.1,
+      "dt_p50_seconds": 183.47,
+      "dt_p90_seconds": 241.76,
+      "dt_mean_seconds": 243.31
+    },
+    "Sentinel": {
+      "n_observations": 12950,
+      "n_intervals": 12949,
+      "dt_p10_seconds": 295.57,
+      "dt_p50_seconds": 302.03,
+      "dt_p90_seconds": 310.02,
+      "dt_mean_seconds": 377.92
+    },
+    "Watcher": {
+      "n_observations": 4281,
+      "n_intervals": 4280,
+      "dt_p10_seconds": 29.13,
+      "dt_p50_seconds": 117.02,
+      "dt_p90_seconds": 740.09,
+      "dt_mean_seconds": 964.81
+    },
+    "Vigil": {
+      "n_observations": 2392,
+      "n_intervals": 2391,
+      "dt_p10_seconds": 1800.98,
+      "dt_p50_seconds": 1801.56,
+      "dt_p90_seconds": 1811.01,
+      "dt_mean_seconds": 2091.31
+    }
+  },
+  "lumen_65d_anima_quantiles": {
+    "window": "2026-01-11T00:00:00..2026-03-16T23:59:59",
+    "n_observations": 226305,
+    "n_windows_500": 452,
+    "dimensions": {
+      "warmth": {
+        "mean": 0.4129,
+        "p50": 0.42,
+        "p10": 0.267,
+        "p90": 0.534,
+        "window_mean_p50": 0.4184
+      },
+      "clarity": {
+        "mean": 0.8174,
+        "p50": 0.853,
+        "p10": 0.7,
+        "p90": 0.91,
+        "window_mean_p50": 0.8388
+      },
+      "stability": {
+        "mean": 0.8907,
+        "p50": 0.912,
+        "p10": 0.7773,
+        "p90": 1.0,
+        "window_mean_p50": 0.9147
+      },
+      "presence": {
+        "mean": 0.8326,
+        "p50": 0.899,
+        "p10": 0.663,
+        "p90": 0.941,
+        "window_mean_p50": 0.9009
+      }
+    }
+  }
+}
