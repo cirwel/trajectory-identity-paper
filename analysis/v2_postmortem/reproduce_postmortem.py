@@ -428,14 +428,15 @@ def run_all_checks(verbose: bool = True) -> dict:
     check(0.630 < sweep[0.020]["composite"] < 0.6353, f"Composite at d=2e-2 outside ~0.633 band: {sweep[0.020]['composite']}")
     check(sweep[0.020]["composite"] > 0.60, "Interior saturated composite did not stay above 0.60 lineage threshold")
 
-    # Extreme corner-to-corner V_env counterfactual: beta and viability-margin shifts can dip below 0.60
-    corner_sim = unitares_similarity(
+    # Extreme corner-to-corner V_env counterfactual: sim_beta drop (0.6713) pulls composite to 0.577286 < 0.60
+    corner = unitares_similarity(
         [0.89, 0.31, 0.01, -0.19],
         cov_ode,
         [0.11, 0.99, 0.59, 0.14],
         cov_ode,
-    )["composite"]
-    check(abs(corner_sim - 0.577286) < 1e-5, f"Corner-to-corner V_env composite mismatch: {corner_sim}")
+    )
+    check(abs(corner["beta"] - 0.671300) < 1e-4, f"Corner-to-corner sim_beta mismatch: {corner['beta']}")
+    check(abs(corner["composite"] - 0.577286) < 1e-5, f"Corner-to-corner V_env composite mismatch: {corner['composite']}")
 
     res_scores = [r["similarity"] for r in frozen["governance_side_census_2026_07_30"]["resident_mature_scores"]]
     spread = max(res_scores) - min(res_scores)
