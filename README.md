@@ -1,73 +1,63 @@
-# Trajectory Identity
-
-**A Mathematical Framework for Enactive AI Self-Hood**
+# Trajectory Identity: A Dynamical Framework for Behavioral Continuity and What Two Production Instruments Show About Its Limits
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20098168.svg)](https://doi.org/10.5281/zenodo.20098168)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Status: Archived](https://img.shields.io/badge/status-v0.18%20archived-blue.svg)](./TRAJECTORY_IDENTITY_PAPER.md)
-[![Correction](https://img.shields.io/badge/v0.15-%C2%A76.5%20confounded-important.svg)](./TRAJECTORY_IDENTITY_PAPER.md#65-multi-agent-discrimination-a-first-pilot)
-[![Correction](https://img.shields.io/badge/v0.16-Appendix%20A%20corrected-important.svg)](./TRAJECTORY_IDENTITY_PAPER.md#appendix-a-implementation)
+[![Version: v2.0](https://img.shields.io/badge/manuscript-v2.0-blue.svg)](./TRAJECTORY_IDENTITY_PAPER.md)
 
-> **Plain-language summary.** This paper proposes that recurring patterns of attention, recovery from interruption, and preferences can help characterize an AI agent over time. It formalizes that idea as a *dynamical signature*, computed from time-series of internal state, for behavioral continuity and anomaly checks. The current evidence does not establish individual recognition across harness changes or validated impersonation detection; operational authorization remains separate and credential-based. Grounded in 65 days of pilot observations from one long-running embodied AI agent (Lumen, ~226,000 readings) — single-agent evidence for within-agent stability — plus a first multi-agent pilot (§6.5) that separates four agents within one operator's ecosystem above chance. **As of v0.15 that pilot is marked confounded**: later evidence indicates the signature is dominated by era and regime, and the four agents differ by role and harness, so the result does not yet establish that *individuals* — rather than *roles* — are what is being told apart. External validation is still ahead.
+**Author:** Kenny Wang (Independent Researcher, CIRWEL Systems) — ORCID [0009-0006-7544-2374](https://orcid.org/0009-0006-7544-2374)  
+**License:** [CC BY 4.0](./LICENSE)
 
-
-
-- 📄 [`TRAJECTORY_IDENTITY_PAPER.md`](./TRAJECTORY_IDENTITY_PAPER.md) — main paper v0.18 (2026-10-13); recovery provenance and reference corrections after v0.17
-- 🖨 [`TRAJECTORY_IDENTITY_PAPER.pdf`](./TRAJECTORY_IDENTITY_PAPER.pdf) — compiled PDF of v0.18; rebuild via `scripts/build_pdf.sh`
-- 📝 [`TRAJECTORY_IDENTITY_WORKSHOP.md`](./TRAJECTORY_IDENTITY_WORKSHOP.md) — workshop working draft, updated with the confounded pilot, implementation boundary, and recovery provenance; venue formatting and author review remain
-- 🖨 [`TRAJECTORY_IDENTITY_WORKSHOP.pdf`](./TRAJECTORY_IDENTITY_WORKSHOP.pdf) — compiled workshop working draft; rebuild via `scripts/build_pdf.sh workshop`
-- 🧪 [`experiments/cross-llm-discrimination/`](./experiments/cross-llm-discrimination/) — cross-LLM discrimination pilot (negative result, informs §7.3)
-- 📊 [`scripts/analysis_v0.11.1.py`](./scripts/analysis_v0.11.1.py) — reproducibility script for §6.4.1 with bootstrap CIs and AR(1) coefficients
+> **Plain-language summary.** Static credentials (UUIDs, session bindings, hardware-bound keys) decide who is authorized to act at the moment of a call, which no behavioral score can replace. They do not say whether a long-running AI agent still regulates state, recovers from perturbation, or interacts in recognizable ways after configuration drift, client migrations, or backend model swaps. This paper formalizes a bounded *trajectory signature* $\Sigma = (\Pi, \beta, \alpha, \rho, \Delta; \eta)$ for longitudinal **operational continuity** (a symmetric, non-transitive tolerance relation rather than strict identity), paired with a genesis-anchored two-tier drift scheme—and then audits what happened when two independent open-source implementations (`unitares` and `anima-mcp`) ran in production. Both failed to discriminate individuals, by inverse mechanisms: the governance path collapsed six terms to two quantities and decayed into a $54/85 \approx 0.6353$ age attractor above its $0.60$ anomaly threshold while dropping to $0.123$ across a client migration; the embodied Raspberry Pi path lost four of five scored channels to an early `numpy`-free genesis freeze and $11 \to 13$ belief-schema growth, leaving an unscaled center-distance fallback. Re-auditing a $271$-window ($40{,}929$-check-in) four-agent pilot shows cross-era software-agent recall falling to $37.0\%$ ($30/81$), whereas a four-feature wall-clock cadence baseline that reads zero state coordinates reaches $98.8\%$ ($82/83$) overall and $100.0\%$ ($50/50$) inside one instrument era. Identity architecture therefore bifurcates: server-recorded credentials own authorization, while trajectory signatures serve solely as advisory continuity telemetry.
 
 ---
 
-**In one line:** A proposed account of behavioral continuity through an agent's attractor basin, recovery profile, and preference profile, with individual discrimination still unresolved.
+## Read
+
+- [`TRAJECTORY_IDENTITY_PAPER.md`](./TRAJECTORY_IDENTITY_PAPER.md) — **main manuscript (`v2.0`, 2026-11-28)**; unified ground-up rewrite replacing the incremental `v0.9`--`v0.18` patch sequence
+- [`TRAJECTORY_IDENTITY_PAPER.pdf`](./TRAJECTORY_IDENTITY_PAPER.pdf) — compiled `v2.0` PDF (`./scripts/build_pdf.sh`)
+- [`TRAJECTORY_IDENTITY_WORKSHOP.md`](./TRAJECTORY_IDENTITY_WORKSHOP.md) & [`TRAJECTORY_IDENTITY_WORKSHOP.pdf`](./TRAJECTORY_IDENTITY_WORKSHOP.pdf) — condensed companion workshop reading draft (`./scripts/build_pdf.sh workshop`; not a separate DOI deposit)
+- [`references.bib`](./references.bib) — verified BibTeX matching the manuscript's 36 references
+- [`CITATION.cff`](./CITATION.cff) & [`.zenodo.json`](./.zenodo.json) — citation and Zenodo deposit metadata
+- [`analysis/v2_postmortem/`](./analysis/v2_postmortem/) — zero-dependency standard-library reproduction suite and de-identified window/snapshot artifacts ([`REPRO.md`](./analysis/v2_postmortem/REPRO.md))
 
 ---
 
-## What the paper argues
+## Headline Findings
 
-Modern AI agents are identified by static tokens: UUIDs, session IDs, API keys. These confer identity from outside; an agent has an identity because we gave it one, not because it developed characteristics that make it recognizably itself. This produces well-known failure modes: lost-token continuity collapse, ambiguous fork semantics, anomaly-blindness to compromised-but-credentialed agents, and unbounded memory growth as the substitute solution.
+1. **Formal tolerance continuity and architectural bifurcation (§2--§4).** Thresholded trajectory similarity $\Sigma_A \approx_\theta \Sigma_B$ is reflexive and symmetric but non-transitive, making it a Poincaré-Zeeman tolerance relation rather than Leibniz identity. Present-tense accountability (`uuid`, `client_session_id`, explicit `parent_agent_id` lineage, or device-bound keys) and longitudinal behavioral continuity belong to separate layers that must not be fused.
+2. **Governance-side postmortem (`unitares`, §5.1).** A missing `preferences["vector"]` key ($0/427$ genesis, active weight $0.85$), belief-to-mean aliasing ($421/427$), $\eta$ re-evaluating $\alpha$ and $\rho$ ($338/427$), a flat legacy coherence input ($[0.4721, 0.5064] > 0.46$) pinning $\tau = 3.0$ ($421/427$), and double $\varepsilon = 10^{-6}$ covariance regularization on $20$-step ODE histories drove $\text{sim}_\alpha \to 0$ past $\|\Delta\boldsymbol{\mu}\|_2 \approx 0.02$. Mature identities decay into an exact rational ceiling $54/85 = 0.635294$ ($n = 253$ scorable identities, $p_{50} = 0.9803$ overall, $p_{50} = 0.9957$ at $< 20$ obs, $p_{50} = 0.6311$ at $\ge 1{,}000$ obs), sitting above the $0.60$ cut while collapsing to $0.123$ across a `2026-07-09` Python-to-Elixir client migration. Since `2026-11-18` (`#3294`), trajectory deltas no longer modify agent-visible `risk_score` (`applied: false`).
+3. **Embodied-side postmortem (`anima-mcp` / Lumen, §5.2).** Lumen's `2026-02-22` genesis froze without `numpy` covariance and with empty $\Pi, \rho, \Delta$ and null $\eta$; later expansion of self-beliefs from $11$ to $13$ caused cosine similarity to return `None` on $\beta$. Four of five channels dropped, leaving $\exp(-2\|\boldsymbol{\mu}_t - \boldsymbol{\mu}_0\|_2)$ ($0.6152$ at $9.26\sigma$ drift on `2026-07-30`; $0.6553$ on `2026-11-27`, unchanged to $12$ decimal places by the `2026-08-14` `3ac59e6` weight fix). Promoting genesis diagonal `variance` to a $4 \times 4$ covariance matrix in offline replay collapses similarity to $5.69 \times 10^{-7}$.
+4. **Empirical bounds and cadence deconfounding (§6).** On $65$ days ($n = 226{,}305$, $452$ windows) and $120$ days ($n = 238{,}643$, $477$ windows) of single-agent embodied operation, window-mean variance stays below $0.015$ ($95\%$ CIs $\le 0.0143$), with slow persistence on three axes ($\text{AR}(1) \in [0.940, 0.978]$) and faster turnover on `clarity` ($\text{AR}(1) = 0.612$). On the $271$-window ($40{,}929$-check-in) four-agent fleet pilot, $59.0\%$ ($111/188$) of training windows preceded or straddled the `2026-04-27` `E3` instrument boundary while all $83$ test windows followed it: cross-era `B1_to_E3` $\to$ `E3` software-agent recall falls to $37.0\%$ ($30/81$), whereas a four-feature wall-clock cadence baseline (`cadence4`, reading zero EISV or $\phi$ coordinates) reaches $98.8\%$ ($82/83$) overall and $100.0\%$ ($50/50$) inside `E3`.
 
-The paper proposes an alternative grounded in enactive cognition and dynamical systems theory: a **trajectory signature** $\Sigma = (\Pi, \beta, \alpha, \rho, \Delta, \eta)$ computed from time-series of agent state. In the paper’s model, the signature contains five scored components — preference profile, self-belief signature, attractor basin, recovery profile, and relational disposition — plus a derived homeostatic summary, Eta. Eta is not an additional weighted term in the paper’s similarity function (§3.6–§4.1).
+---
 
-**Implementation boundary.** The Appendix A correction below applies to `anima-mcp`. The separate [UNITARES implementation at the October 11 source snapshot](https://github.com/cirwel/unitares/blob/5c871945f3596770722d4e144c193729527fd7de/src/trajectory_identity.py#L308-L374) still includes homeostatic similarity (Eta) with a nominal weight of 0.15 when both signatures provide it. Missing components are skipped and the available weights are renormalized. That implementation therefore differs from the paper’s five-component weighted similarity; the Anima correction did not change it.
+## Offline Reproduction
 
-**Claim status (added October 16, 2026; the paper text is unchanged).** Several sentences in the archived text read more strongly than the evidence supports. Read them at these levels:
+Standard library only (Python 3; no third-party packages, database, or network access):
 
-- **Philosophical thesis, not a deployed property.** "Quasi-invariant characteristics that define an agent's identity" (abstract) and "An agent IS its trajectory, not its UUID" (§8.1) state the paper's position. In UNITARES, identity is the server's UUID record and authorization is credential-based; a trajectory signature is a continuity characterization beside them.
-- **Intended uses, not demonstrated ones.** Drift detection, lineage tracking and self-monitoring (*Purpose and Scope*) are design goals. UNITARES's [audit of its trajectory-identity instrument](https://github.com/CIRWEL/unitares/blob/master/docs/ontology/eisv-proprioception-contract.md#trajectory-identity--same-discipline-different-instrument) found the deployed similarity collapsing to a near-constant across agents, so it is not evidence of discrimination.
-- **Research interpretation.** The free-energy and autopoiesis anchors in the §2.4 component table (for example, Rho as "prediction-error correction dynamics") are theoretical framing. The deployed signature does not compute prediction error or free energy.
+```bash
+python3 analysis/v2_postmortem/reproduce_postmortem.py
+python3 scripts/check_release_metadata.py
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v
+```
 
-Three proposed structural moves:
+`reproduce_postmortem.py` verifies SHA-256 digests of `resident_windows_deidentified.csv` and `frozen_artifacts.json`, recomputes every algebraic and window-level result in §§5--6, and asserts `DISCREPANCIES: 0`. To rebuild the PDFs (requires `pandoc` and `xelatex`):
 
-1. **Identity as process, not property.** Drawing on autopoiesis (Varela, Thompson, Rosch) and the free-energy principle (Friston), the framework models identity through patterns of self-maintenance. This is a modeling commitment, as discussed in §2.1.
+```bash
+./scripts/build_pdf.sh
+./scripts/build_pdf.sh workshop
+```
 
-2. **Two-tier anomaly detection.** Short-term deviation and long-term departure from a genesis signature are checked against asymmetric thresholds, with $\theta_{\text{lineage}} < \theta_{\text{anomaly}}$. The thresholds are provisional operational defaults; the scheme is not validated impersonation detection.
+---
 
-3. **Operational semantics for fork, merge, and recognition.** Trajectory similarity provides a proposed operational continuity relation (§4.3), with bounded storage (O(window size), not O(unbounded memory)). It does not establish strict identity or replace the credential-based authorization gate.
+## Citation & Release Status
 
-## Empirical grounding
+- **Concept DOI (resolves to the latest published Zenodo deposit):** [10.5281/zenodo.20098168](https://doi.org/10.5281/zenodo.20098168)
+- **Manuscript in this branch:** `v2.0` (`2026-11-28`); a Zenodo version DOI for `paper-v2.0` is minted only when the author publishes the corresponding GitHub Release.
+- **Latest previously deposited Zenodo archive:** [`v0.18`](https://doi.org/10.5281/zenodo.23337710) (`2026-10-13`); earlier versions remain preserved in [GitHub Releases](https://github.com/cirwel/trajectory-identity-paper/releases) and under the concept DOI.
 
-§6.4 is a single-agent observation report on **Lumen** — an embodied AI agent on a Raspberry Pi 4, running since January 2026 — ~226,029 state observations over 65 calendar days (47 active days with ≥100 samples each). The attractor center $\mu$ shows between-window variance below 0.015 across all four anima dimensions: pilot evidence consistent with *within-agent* quasi-invariance. §6.4 is itself single-agent; the framework's discrimination claims are addressed by **§6.5**, a first multi-agent pilot across four resident agents within one operator's ecosystem. **As of v0.15 that pilot is marked confounded** and the discrimination criterion of Definition 2.3 returns to *open*: the four agents differ systematically in harness and duty cycle, and the signature family is dominated by era and regime, so separation by *role* is a live alternative to separation by *individual*. The §6.5 figures stand as computed and are not retracted. What is still needed is a within-agent/across-harness test and a between-agent/same-harness test (§7.2).
+## Companion Work
 
-## Status
-
-**Current archived version: [v0.18](https://doi.org/10.5281/zenodo.23337710) (2026-10-13).** The main paper and workshop reading draft identify the recovery table as a live-system snapshot summary, correct three reference records and the scope of instructional fingerprinting, and carry the role/harness confound consistently. Reported numerical results are unchanged. The workshop is a reading draft; no venue formatting or submission is implied.
-
-**Version history.** v0.17 (2026-10-02) brought the abstract and conclusion in line with §6.4–§6.5: the abstract had kept a v0.10 figure ("mu variance < 0.05"; §6.4 reports below 0.015), called the record "continuous" despite an 18-day gap, and did not say the discrimination pilot is confounded. No framework or empirical change. The concept DOI [10.5281/zenodo.20098168](https://doi.org/10.5281/zenodo.20098168) auto-resolves to the latest archived version. v0.14 added §6.5, the first multi-agent discrimination pilot; **v0.15 is a correction that marks that pilot confounded** (era/regime dominance plus a role-vs-individual confound), returning the discrimination criterion to open. No security implication — the governance write gate is credential-based and never depended on this score.
-
-**v0.16 corrects Appendix A.** From v0.13 through v0.15 the appendix stated that the linked reference implementation (`anima-mcp`) used the five informationally-independent weights with $\eta$ held out of the weighted sum. It did not: `similarity()` implemented the pre-v0.11 six-component sum with $\eta$ inside it at weight 0.15. The claim entered in v0.13, when a corrected code listing was replaced by a repository pointer and the sentence describing the listing was carried across to code that had never changed. §3.6 and §4.1 are unaffected and no empirical result depends on the linked code — §6.4 and §6.5 are computed by standalone analysis code that does not import `anima_mcp`. **The implementation has since been corrected** (`anima-mcp` commit `3ac59e6`, 2026-08-14); the change is inert for Lumen, whose genesis signature stores $\eta$ as null, so lineage similarity is unchanged to twelve decimal places.
-
-Remaining follow-ups: the two experiments that would settle the confound (within-agent/across-harness, between-agent/same-harness); independent recovery reproduction from a frozen detector and exported episodes; venue-specific workshop preparation; escalating the discrimination study beyond a single operator's fleet.
-
-**Citation:** cite v0.18 using the version DOI [10.5281/zenodo.23337710](https://doi.org/10.5281/zenodo.23337710); see [`CITATION.cff`](./CITATION.cff) for metadata. The concept DOI [10.5281/zenodo.20098168](https://doi.org/10.5281/zenodo.20098168) resolves to the latest archived version, and the [release history](https://github.com/cirwel/trajectory-identity-paper/releases) retains earlier versions.
-
-## Related work in the same line
-
-- [**UNITARES v6**](https://github.com/cirwel/unitares-paper-v6) ([DOI: 10.5281/zenodo.19647159](https://doi.org/10.5281/zenodo.19647159)) — *Information-Theoretic Governance of Heterogeneous Agent Fleets*. Provides the EISV state vector and class-conditional calibration this paper builds on.
-- [**Accountability Without a Trusted Center**](https://doi.org/10.5281/zenodo.21930161) — the companion bridge paper (concept DOI: 10.5281/zenodo.21930161).
-
-## License
-
-Released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [**UNITARES v6**](https://github.com/cirwel/unitares-paper-v6) ([DOI: 10.5281/zenodo.19647159](https://doi.org/10.5281/zenodo.19647159)) — *Information-Theoretic Governance of Heterogeneous Agent Fleets*
+- [**A Flat Coherence Score**](https://github.com/cirwel/digital-proprioception-paper) ([DOI: 10.5281/zenodo.21930092](https://doi.org/10.5281/zenodo.21930092)) — production replay and calibration-staleness study of the legacy coherence gate
+- [**Accountability Without a Trusted Center**](https://doi.org/10.5281/zenodo.21930161) — federated multi-principal governance testbed and two-host attestation study
