@@ -40,6 +40,18 @@ class PostmortemReproTests(unittest.TestCase):
         self.assertEqual(pilot["single_era_E3_strict"]["state25_4way"], "36/50 (72.0%)")
         self.assertEqual(pilot["single_era_E3_strict"]["state25_sw_in_4way"], "12/26 (46.2%)")
         self.assertEqual(pilot["single_era_E3_strict"]["cadence4_4way"], "50/50 (100.0%)")
+        self.assertEqual(
+            pilot["matched_83_E3_test_by_train_era"]["pre_E3_B1_train_106"]["state25_sw_in_4way"],
+            "15/40 (37.5%)",
+        )
+        self.assertEqual(
+            pilot["matched_83_E3_test_by_train_era"]["pre_E3_B1_train_106"]["cadence4_4way"],
+            "82/83 (98.8%)",
+        )
+        self.assertEqual(
+            pilot["matched_83_E3_test_by_train_era"]["in_era_E3_train_77"]["state25_sw_in_4way"],
+            "20/40 (50.0%)",
+        )
         self.assertEqual(pilot["cross_era_B1_to_E3_transfer"]["state25_4way"], "92/160 (57.5%)")
         self.assertEqual(pilot["cross_era_B1_to_E3_transfer"]["state25_sw_in_4way"], "30/81 (37.0%)")
         self.assertEqual(pilot["cross_era_B1_to_E3_transfer"]["cadence4_4way"], "146/160 (91.2%)")

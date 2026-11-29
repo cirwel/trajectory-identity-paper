@@ -40,36 +40,40 @@ abstract: >
   implementations of this specification ran in production across an embodied
   agent (Lumen, Raspberry Pi) and a multi-agent governance substrate
   (UNITARES), accompanied by a standard-library offline reproduction suite.
-  Both instruments failed to discriminate individuals, by inverse mechanisms.
-  On the governance path, a missing preference vector key, belief-to-mean
-  aliasing, a pinned legacy coherence input that prevented recovery dips from
-  registering, and double-epsilon covariance regularization collapsed six
-  nominal terms to two quantities; as drift accumulated, similarity decayed
-  into an alpha-saturated age attractor bounded by 54/85 = 0.6353 (n = 253
-  scorable identities, median p50 = 0.9803 overall, p50 = 0.9957 below 20
-  observations, p50 = 0.6311 at 1,000 or more observations), sitting above its
-  0.60 lineage threshold across the observed resident regime while dropping to
-  0.123 within one agent across a Python-to-Elixir client migration. On the
-  embodied path, a genesis snapshot frozen without covariance or populated side
-  channels, compounded by belief-vector schema growth from 11 to 13 dimensions,
-  dropped four of five scored terms and reduced continuity to a center-distance
-  exponential that still scored 0.615 at 9.26 standard deviations of drift.
+  Neither deployment established individual discrimination, and their
+  state-distribution channels failed in opposite directions while both yielded
+  false continuity above 0.60. On the governance path, a missing preference
+  vector key, belief-to-mean aliasing, a pinned legacy coherence input that
+  prevented recovery dips from registering, and double-epsilon covariance
+  regularization collapsed six nominal terms to two quantities; as drift
+  accumulated, similarity converged toward the alpha-saturated reference limit
+  54/85 = 0.6353 (n = 253 scorable identities, p50 = 0.9803 overall, p50 =
+  0.9957 below 20 observations, p50 = 0.6311 at 1,000 or more observations),
+  sitting above its 0.60 lineage threshold across the observed resident regime
+  while dropping to 0.123 on Lumen's governance record across a
+  Python-to-Elixir client migration. On the embodied path (N = 1), a genesis
+  snapshot frozen without covariance or populated side channels, compounded by
+  belief-vector schema growth from 11 to 13 dimensions, dropped four of five
+  scored terms and reduced continuity to a center-distance exponential that
+  still scored 0.615 at 9.26 standard deviations of drift.
 
-  Empirical evidence matches these boundaries. On 65 calendar days of
+  Offline empirical audits reinforce these limits. On 65 calendar days of
   single-agent embodied operation (n = 226,305 observations across 452
   windows; extended check n = 238,643 over 120 days), window means stay within
-  a narrow band (between-window variance below 0.015), consistent with
-  within-era stability of an agent-environment coupling. Conversely, a
+  a bounded band (between-window variance below 0.015), consistent with
+  within-era persistence of a coupled room-and-hardware process. Conversely, a
   re-audit of a 271-window, four-agent fleet pilot (40,929 check-ins) shows
   that 59.0% of its training windows preceded or straddled an instrument-era
-  change while all 83 test windows followed it; cross-era software-agent recall
-  falls from
-  60.0% (24/40) to 37.0% (30/81), whereas a four-feature wall-clock cadence
-  baseline that reads zero state coordinates reaches 98.8% (82/83) overall and
-  100.0% (50/50) within a single era. Individual trajectory discrimination
-  remains open. The durable architecture bifurcates identity: server-recorded
-  credentials own present-tense authorization, while trajectory signatures
-  serve solely as advisory continuity telemetry.
+  change while all 83 test windows followed it; on the same 83 held-out
+  post-change test windows, training strictly on pre-change windows drops
+  software-agent recall from 57.5% (23/40; 60.0% published) to 37.5% (15/40;
+  37.0%, 30/81 across all 160 post-change windows), whereas a four-feature
+  wall-clock cadence baseline that reads zero state coordinates reaches 98.8%
+  (82/83) under every training regime and 100.0% (50/50) within a single era.
+  Individual trajectory discrimination remains open. The durable architecture
+  bifurcates identity: server-recorded credentials own present-tense
+  authorization, while trajectory signatures serve solely as advisory
+  continuity telemetry.
 keywords:
   - AI agent identity
   - behavioral continuity

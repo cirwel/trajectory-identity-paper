@@ -607,7 +607,56 @@ def run_all_checks(verbose: bool = True) -> dict:
     e3_hits_cad = sum(1 for y, p in zip(e3_y_te, e3_pred_c) if y == p)
     check(e3_hits_cad == 50, f"E3 cadence hits {e3_hits_cad}/50 != 50/50")
 
-    # Cross-era transfer: train strictly on B1_to_E3 (106 windows), test strictly on E3 (160 windows)
+    # Cross-era transfer on matched 83 held-out E3 test windows (train B1_to_E3=106 vs in-era E3=77)
+    b1_in_tr = [i for i in tr_idx if records[i]["era_regime"] == "B1_to_E3"]
+    e3_in_tr = [i for i in tr_idx if records[i]["era_regime"] == "E3"]
+    check(len(b1_in_tr) == 106 and len(e3_in_tr) == 77, f"Train era subsets {len(b1_in_tr)}/{len(e3_in_tr)} != 106/77")
+
+    b1m_s_m, b1m_s_sd = fit_scaler([records[i]["state25"] for i in b1_in_tr])
+    b1m_pred_s = nearest_centroid_predict(
+        apply_scaler([records[i]["state25"] for i in b1_in_tr], b1m_s_m, b1m_s_sd),
+        [records[i]["agent_class"] for i in b1_in_tr],
+        apply_scaler([records[i]["state25"] for i in te_idx], b1m_s_m, b1m_s_sd),
+        ORDER,
+    )
+    b1m_hits_4way = sum(1 for y, p in zip(y_te, b1m_pred_s) if y == p)
+    b1m_hits_sw = sum(1 for y, p in zip(y_te, b1m_pred_s) if y in SOFTWARE and y == p)
+    b1m_c_m, b1m_c_sd = fit_scaler([records[i]["cadence4"] for i in b1_in_tr])
+    b1m_pred_c = nearest_centroid_predict(
+        apply_scaler([records[i]["cadence4"] for i in b1_in_tr], b1m_c_m, b1m_c_sd),
+        [records[i]["agent_class"] for i in b1_in_tr],
+        apply_scaler([records[i]["cadence4"] for i in te_idx], b1m_c_m, b1m_c_sd),
+        ORDER,
+    )
+    b1m_hits_cad = sum(1 for y, p in zip(y_te, b1m_pred_c) if y == p)
+    check(
+        b1m_hits_4way == 49 and b1m_hits_sw == 15 and b1m_hits_cad == 82,
+        f"Matched-test cross-era hits 4way={b1m_hits_4way}/83, sw={b1m_hits_sw}/40, cad={b1m_hits_cad}/83",
+    )
+
+    e3m_s_m, e3m_s_sd = fit_scaler([records[i]["state25"] for i in e3_in_tr])
+    e3m_pred_s = nearest_centroid_predict(
+        apply_scaler([records[i]["state25"] for i in e3_in_tr], e3m_s_m, e3m_s_sd),
+        [records[i]["agent_class"] for i in e3_in_tr],
+        apply_scaler([records[i]["state25"] for i in te_idx], e3m_s_m, e3m_s_sd),
+        ORDER,
+    )
+    e3m_hits_4way = sum(1 for y, p in zip(y_te, e3m_pred_s) if y == p)
+    e3m_hits_sw = sum(1 for y, p in zip(y_te, e3m_pred_s) if y in SOFTWARE and y == p)
+    e3m_c_m, e3m_c_sd = fit_scaler([records[i]["cadence4"] for i in e3_in_tr])
+    e3m_pred_c = nearest_centroid_predict(
+        apply_scaler([records[i]["cadence4"] for i in e3_in_tr], e3m_c_m, e3m_c_sd),
+        [records[i]["agent_class"] for i in e3_in_tr],
+        apply_scaler([records[i]["cadence4"] for i in te_idx], e3m_c_m, e3m_c_sd),
+        ORDER,
+    )
+    e3m_hits_cad = sum(1 for y, p in zip(y_te, e3m_pred_c) if y == p)
+    check(
+        e3m_hits_4way == 50 and e3m_hits_sw == 20 and e3m_hits_cad == 82,
+        f"Matched-test in-era E3 hits 4way={e3m_hits_4way}/83, sw={e3m_hits_sw}/40, cad={e3m_hits_cad}/83",
+    )
+
+    # Cross-era transfer across full eras: train strictly on B1_to_E3 (106 windows), test strictly on E3 (160 windows)
     b1_records = [r for r in records if r["era_regime"] == "B1_to_E3"]
     check(len(b1_records) == 106 and len(e3_records) == 160, f"Cross-era counts {len(b1_records)}/{len(e3_records)} != 106/160")
     b1_s_m, b1_s_sd = fit_scaler([r["state25"] for r in b1_records])
@@ -681,6 +730,18 @@ def run_all_checks(verbose: bool = True) -> dict:
                 "state25_4way": f"{e3_hits_4way}/{len(e3_y_te)} ({e3_hits_4way / len(e3_y_te):.1%})",
                 "state25_sw_in_4way": f"{e3_hits_sw_in_4way}/{e3_sw_total} ({e3_hits_sw_in_4way / e3_sw_total:.1%})",
                 "cadence4_4way": f"{e3_hits_cad}/{len(e3_y_te)} ({e3_hits_cad / len(e3_y_te):.1%})",
+            },
+            "matched_83_E3_test_by_train_era": {
+                "pre_E3_B1_train_106": {
+                    "state25_4way": f"{b1m_hits_4way}/{len(y_te)} ({b1m_hits_4way / len(y_te):.1%})",
+                    "state25_sw_in_4way": f"{b1m_hits_sw}/{len(sw_pairs_g)} ({b1m_hits_sw / len(sw_pairs_g):.1%})",
+                    "cadence4_4way": f"{b1m_hits_cad}/{len(y_te)} ({b1m_hits_cad / len(y_te):.1%})",
+                },
+                "in_era_E3_train_77": {
+                    "state25_4way": f"{e3m_hits_4way}/{len(y_te)} ({e3m_hits_4way / len(y_te):.1%})",
+                    "state25_sw_in_4way": f"{e3m_hits_sw}/{len(sw_pairs_g)} ({e3m_hits_sw / len(sw_pairs_g):.1%})",
+                    "cadence4_4way": f"{e3m_hits_cad}/{len(y_te)} ({e3m_hits_cad / len(y_te):.1%})",
+                },
             },
             "cross_era_B1_to_E3_transfer": {
                 "n_train": len(b1_records),
